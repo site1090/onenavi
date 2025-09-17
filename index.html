@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANGELES PDT LINKS</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* === BODY === */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: url('bg1.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+.container {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 20px;
+  width: 100%;
+  max-width: 2000px;
+}
+
+/* === LINKTREE === */
+.linktree {
+  background: rgba(255,255,255,0.3);
+  backdrop-filter: blur(10px);
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+  justify-items: center;
+}
+.link-col {
+  display: flex;flex-direction:column;gap:15px;width:100%;
+}
+.link-btn {
+  background:#80ae46;color:#fff;text-align:center;text-decoration:none;padding:12px;border-radius:8px;transition:.3s;font-size:16px;
+}
+.link-btn:hover {background:#b2d466;transform:translateY(-2px);}
+
+/* === GALLERY === */
+.gallery {max-width:800px;}
+.gallery h3{text-align:center;margin-bottom:10px;}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:10px;}
+.thumbs img{width:100%;border-radius:8px;cursor:pointer;object-fit:cover;aspect-ratio:1/1;transition:transform .3s;}
+.thumbs img:hover{transform:scale(1.05);}
+.upload-box{margin-top:15px;text-align:center;}
+.upload-label{display:inline-block;padding:10px 15px;background:#4f46e5;color:#fff;border-radius:8px;cursor:pointer;font-weight:bold;transition:.3s;}
+.upload-label:hover{background:#4338ca;}
+#fileUpload{display:none;}
+.clear-box{text-align:center;margin-top:10px;}
+.clear-btn{display:inline-block;padding:8px 14px;background:#dc2626;color:#fff;border-radius:8px;cursor:pointer;font-weight:bold;border:none;transition:.3s;}
+.clear-btn:hover{background:#b91c1c;}
+
+/* === IMAGE MODAL === */
+.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);display:none;justify-content:center;align-items:center;z-index:1000;}
+.modal-content{position:relative;max-width:90%;max-height:90%;}
+.modal-content img{width:100%;height:auto;border-radius:10px;}
+.close-btn{position:absolute;top:-10px;right:-10px;background:#fff;color:#333;font-size:18px;border:none;border-radius:50%;width:32px;height:32px;cursor:pointer;}
+
+/* === RIGHT SECTION === */
+.right-section{grid-column:3;display:flex;flex-direction:column;gap:20px;}
+
+/* === CUSTOM CALENDAR === */
+.calendar{background:rgba(255,255,255,0.3);backdrop-filter:blur(10px);padding:15px;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,0.1);}
+.calendar h3{text-align:center;margin-bottom:10px;}
+.calendar-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.calendar-header button{background:#4f46e5;color:#fff;border:none;padding:5px 10px;border-radius:6px;cursor:pointer;font-weight:bold;}
+.calendar-header button:hover{background:#4338ca;}
+.calendar table{width:100%;border-collapse:collapse;text-align:center;table-layout:fixed;}
+.calendar th{font-weight:600;padding:5px;}
+.calendar td{padding:10px;border-radius:6px;cursor:pointer;transition:.3s;position:relative;}
+.calendar td:hover{background:#4f46e5;color:#fff;}
+.calendar td.today{background:#80ae46;color:#fff;font-weight:bold;}
+.calendar td[data-note]:hover::after{content:attr(data-note);position:absolute;bottom:110%;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.8);color:#fff;padding:5px 8px;border-radius:6px;white-space:pre-wrap;font-size:12px;max-width:150px;z-index:1000;}
+.calendar td.has-note::after{content:"📌";font-size:14px;position:absolute;bottom:4px;right:6px;}
+
+/* === NOTES MODAL === */
+.notes-modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);display:none;justify-content:center;align-items:center;z-index:2000;}
+.notes-modal-content{background:#fff;padding:20px;border-radius:12px;max-width:400px;width:90%;display:flex;flex-direction:column;gap:10px;}
+.notes-modal-content h3{margin:0;color:#333;}
+#noteText{width:100%;height:120px;padding:10px;border-radius:8px;border:1px solid #ccc;resize:vertical;}
+.notes-modal-buttons{display:flex;justify-content:flex-end;gap:10px;}
+.notes-modal-buttons button{background:#4f46e5;color:#fff;border:none;padding:8px 14px;border-radius:6px;cursor:pointer;}
+.notes-modal-buttons button:hover{background:#4338ca;}
+.notes-modal-buttons #cancelNote{background:#aaa;}
+.notes-modal-buttons #cancelNote:hover{background:#888;}
+
+/* === NOTES AREA === */
+.notes{background:rgba(255,255,255,0.3);backdrop-filter:blur(10px);padding:15px;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,0.1);}
+.notes textarea{width:95%;height:150px;border:1px solid #ccc;border-radius:8px;padding:10px;resize:vertical;font-family:inherit;}
+
+/* === TICKET LOG === */
+.ticket-log{background:rgba(255,255,255,0.3);backdrop-filter:blur(10px);padding:15px;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,0.1);}
+.ticket-log h3{text-align:center;margin-top:0;}
+.ticket-form{display:flex;gap:10px;margin-bottom:10px;flex-wrap:wrap;}
+.ticket-form input{flex:1;padding:6px;border-radius:6px;border:none;}
+.ticket-form button{background:#4f46e5;color:#fff;border:none;padding:6px 12px;border-radius:6px;cursor:pointer;}
+.ticket-form button:hover{background:#4338ca;}
+.ticket-table{width:100%;border-collapse:collapse;}
+.ticket-table th,.ticket-table td{border-bottom:1px solid rgba(255,255,255,0.3);padding:6px;text-align:left;}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .container{grid-template-columns:1fr;}
+  .linktree{grid-column:1;grid-template-columns:1fr;}
+  .gallery,.right-section{grid-column:1;order:-1;}
+}
+@media(max-width:600px){
+  .link-btn{font-size:14px;padding:10px;}
+}
+
+/* === ASSET LIST === */
+.asset-list {
+  margin-top:20px;
+  background:rgba(255,255,255,0.3);
+  backdrop-filter:blur(10px);
+  padding:15px;
+  border-radius:16px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.1);
+}
+.asset-list h3{text-align:center;margin-top:0;}
+.asset-form {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:10px;
+}
+.asset-form input{
+  flex:1;
+  padding:6px;
+  border-radius:6px;
+  border:none;
+}
+.asset-form button{
+  background:#4f46e5;
+  color:#fff;
+  border:none;
+  padding:6px 12px;
+  border-radius:6px;
+  cursor:pointer;
+}
+.asset-form button:hover{background:#4338ca;}
+.asset-table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:14px;
+}
+.asset-table th,.asset-table td{
+  border-bottom:1px solid rgba(255,255,255,0.3);
+  padding:6px;
+  text-align:left;
+}
+.asset-table button{
+  background:#dc2626;
+  color:#fff;
+  border:none;
+  padding:4px 8px;
+  border-radius:4px;
+  cursor:pointer;
+  font-size:12px;
+}
+.asset-table button:hover{background:#b91c1c;}
+
+/* === TO-DO / CHECKLIST === */
+.todo-list {
+  margin-top:20px;
+  background:rgba(255,255,255,0.3);
+  backdrop-filter:blur(10px);
+  padding:15px;
+  border-radius:16px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.1);
+}
+.todo-list h3{text-align:center;margin-top:0;}
+.todo-form {
+  display:flex;
+  gap:10px;
+  margin-bottom:10px;
+}
+.todo-form input{
+  flex:1;
+  padding:6px;
+  border-radius:6px;
+  border:none;
+}
+.todo-form button{
+  background:#4f46e5;
+  color:#fff;
+  border:none;
+  padding:6px 12px;
+  border-radius:6px;
+  cursor:pointer;
+}
+.todo-form button:hover{background:#4338ca;}
+#todoItems{
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+#todoItems li{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:rgba(255,255,255,0.2);
+  padding:6px 10px;
+  border-radius:8px;
+  margin-bottom:6px;
+}
+#todoItems li.completed span{
+  text-decoration:line-through;
+  opacity:0.6;
+}
+#todoItems li button{
+  background:#dc2626;
+  color:#fff;
+  border:none;
+  padding:4px 8px;
+  border-radius:4px;
+  cursor:pointer;
+  font-size:12px;
+}
+#todoItems li button:hover{background:#b91c1c;}
+
+.center-column {
+  grid-column: 2; /* stay in middle column */
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* === QUICK LINKS MANAGER === */
+.quick-links {
+  margin-top: 20px;
+  background: rgba(255,255,255,0.3);
+  backdrop-filter: blur(10px);
+  padding: 15px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+.quick-links h3 {
+  text-align:center;
+  margin-top:0;
+}
+.ql-form {
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  margin-bottom:10px;
+}
+.ql-form input {
+  padding:6px;
+  border-radius:6px;
+  border:none;
+}
+.ql-form button {
+  background:#4f46e5;
+  color:#fff;
+  border:none;
+  padding:6px;
+  border-radius:6px;
+  cursor:pointer;
+}
+.ql-form button:hover {
+  background:#4338ca;
+}
+#qlList {
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+#qlList li {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(255,255,255,0.2);
+  padding:6px 10px;
+  border-radius:8px;
+  margin-bottom:6px;
+}
+#qlList li a {
+  color:#1e40af;
+  text-decoration:none;
+  word-break:break-all;
+}
+#qlList li a:hover {
+  text-decoration:underline;
+}
+.ql-buttons {
+  display:flex;
+  gap:4px;
+}
+.ql-buttons button {
+  background:#dc2626;
+  color:#fff;
+  border:none;
+  padding:4px 6px;
+  border-radius:4px;
+  cursor:pointer;
+  font-size:12px;
+}
+.ql-buttons button:hover {background:#b91c1c;}
+
+/* === SYSTEM HEALTH / STATUS TOGGLES === */
+.system-health {
+  margin-top: 20px;
+  background: rgba(255,255,255,0.3);
+  backdrop-filter: blur(10px);
+  padding: 15px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+.system-health h3 {
+  text-align:center;
+  margin-top:0;
+}
+.status-item {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(255,255,255,0.2);
+  padding:6px 10px;
+  border-radius:8px;
+  margin-bottom:6px;
+}
+.status-item label {
+  font-weight:600;
+  color:#1f2937;
+}
+.status-item input[type="checkbox"] {
+  width:20px;
+  height:20px;
+  cursor:pointer;
+  accent-color:#4f46e5; /* nice purple toggle color */
+}
+.status-item.active {
+  background:rgba(34,197,94,0.2); /* green tint when active */
+}
+
+/* === QUICK REMOTE TOOLS PANEL === */
+.remote-tools {
+  margin-top: 20px;
+  background: rgba(255,255,255,0.3);
+  backdrop-filter: blur(10px);
+  padding: 15px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.remote-tools h3 {
+  text-align:center;
+  margin-top:0;
+}
+
+.remote-tools-form {
+  display:grid;
+  grid-template-columns:1fr 1fr auto;
+  gap:8px;
+  margin-bottom:10px;
+}
+
+.remote-tools-form input {
+  padding:8px;
+  border-radius:8px;
+  border:1px solid #ccc;
+  font-family:inherit;
+}
+
+.remote-tools-form button {
+  background:#4f46e5;
+  color:#fff;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  padding:8px 10px;
+  transition:background 0.3s ease;
+}
+.remote-tools-form button:hover {
+  background:#4338ca;
+}
+
+.remote-tools-list {
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+
+.remote-item {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(255,255,255,0.2);
+  padding:6px 10px;
+  border-radius:8px;
+}
+
+.remote-item span {
+  flex:1;
+  font-weight:600;
+  color:#1f2937;
+}
+
+.remote-item a {
+  text-decoration:none;
+  background:#10b981; /* green open button */
+  color:#fff;
+  padding:4px 8px;
+  border-radius:6px;
+  font-size:14px;
+  margin-right:6px;
+  transition:background 0.3s ease;
+}
+.remote-item a:hover {
+  background:#059669;
+}
+
+.remote-item button.delete {
+  background:#dc2626;
+  color:#fff;
+  border:none;
+  border-radius:6px;
+  padding:4px 8px;
+  font-size:14px;
+  cursor:pointer;
+  transition:background 0.3s ease;
+}
+.remote-item button.delete:hover {
+  background:#b91c1c;
+}
+
+/* === ASSET TRACKER PANEL === */
+.asset-tracker {
+  margin-top:20px;
+  background:rgba(255,255,255,0.3);
+  backdrop-filter:blur(10px);
+  padding:15px;
+  border-radius:16px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.1);
+}
+
+.asset-tracker h3 {
+  text-align:center;
+  margin-top:0;
+}
+
+.asset-form {
+  display:grid;
+  grid-template-columns:repeat(4,1fr) auto;
+  gap:8px;
+  margin-bottom:10px;
+}
+
+.asset-form input,
+.asset-form select {
+  padding:8px;
+  border-radius:8px;
+  border:1px solid #ccc;
+  font-family:inherit;
+  font-size:14px;
+}
+
+.asset-form button {
+  background:#4f46e5;
+  color:#fff;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  padding:8px 10px;
+  transition:background 0.3s ease;
+}
+.asset-form button:hover {
+  background:#4338ca;
+}
+
+.asset-list {
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+
+.asset-item {
+  display:grid;
+  grid-template-columns:repeat(4,1fr) auto;
+  align-items:center;
+  background:rgba(255,255,255,0.2);
+  padding:6px 10px;
+  border-radius:8px;
+  font-size:14px;
+}
+
+.asset-item span {
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.asset-item button.delete {
+  background:#dc2626;
+  color:#fff;
+  border:none;
+  border-radius:6px;
+  padding:4px 8px;
+  font-size:14px;
+  cursor:pointer;
+  transition:background 0.3s ease;
+}
+.asset-item button.delete:hover {
+  background:#b91c1c;
+}
+
+@media (max-width:1024px){
+  .asset-form {
+    grid-template-columns:1fr;
+  }
+  .asset-item {
+    grid-template-columns:1fr auto;
+    grid-row-gap:4px;
+  }
+}
+
+/* === BACKUP PANEL === */
+.backup-panel {
+  margin-top:20px;
+  background:rgba(255,255,255,0.3);
+  backdrop-filter:blur(10px);
+  padding:15px;
+  border-radius:16px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.1);
+}
+.backup-panel h3 {
+  text-align:center;
+  margin-top:0;
+}
+.backup-buttons {
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.backup-buttons button,
+.import-label {
+  background:#4f46e5;
+  color:#fff;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  padding:8px 14px;
+  font-weight:bold;
+  transition:background 0.3s ease;
+}
+.backup-buttons button:hover,
+.import-label:hover {
+  background:#4338ca;
+}
+#importFile {
+  display:none;
+}
+
+/* === CREDENTIALS PANEL === */
+.credentials-panel {
+  margin-top:20px;
+  background:rgba(255,255,255,0.3);
+  backdrop-filter:blur(10px);
+  padding:15px;
+  border-radius:16px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.1);
+}
+.credentials-panel h3 {
+  text-align:center;
+  margin-top:0;
+}
+#credForm {
+  display:grid;
+  gap:8px;
+  margin-bottom:12px;
+}
+#credForm input,
+#credForm button {
+  padding:8px;
+  border-radius:8px;
+  border:none;
+}
+#credForm button {
+  background:#4f46e5;
+  color:#fff;
+  cursor:pointer;
+  font-weight:bold;
+  transition:background 0.3s ease;
+}
+#credForm button:hover {
+  background:#4338ca;
+}
+.cred-item {
+  background:rgba(255,255,255,0.2);
+  padding:10px;
+  border-radius:8px;
+  margin-bottom:10px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+}
+.cred-details {
+  flex:1;
+  min-width:200px;
+}
+.cred-actions button {
+  background:#4f46e5;
+  color:#fff;
+  border:none;
+  border-radius:6px;
+  padding:4px 8px;
+  margin-left:4px;
+  cursor:pointer;
+}
+.cred-actions button:hover {
+  background:#4338ca;
+}
+
+/* === THEME TOGGLE BUTTON === */
+.theme-toggle {
+  position:fixed;
+  top:10px;
+  right:10px;
+  z-index:9999;
+}
+#themeBtn {
+  background:#4f46e5;
+  color:#fff;
+  border:none;
+  border-radius:8px;
+  padding:8px 14px;
+  cursor:pointer;
+  font-weight:bold;
+  transition:background 0.3s ease;
+}
+#themeBtn:hover {
+  background:#4338ca;
+}
+
+/* === DARK THEME OVERRIDES === */
+body.dark-mode {
+  background:#1e1e1e url('') no-repeat center center fixed; /* you can still use bg image */
+  color:#e0e0e0;
+}
+
+/* Glassmorphic panels in dark mode */
+body.dark-mode .linktree-container,
+body.dark-mode .calendar-container,
+body.dark-mode .notes-container,
+body.dark-mode .gallery-container,
+body.dark-mode .todo-container,
+body.dark-mode .asset-container,
+body.dark-mode .systemhealth-container,
+body.dark-mode .remote-tools-panel,
+body.dark-mode .backup-panel,
+body.dark-mode .credentials-panel {
+  background:rgba(50,50,50,0.5);
+  backdrop-filter:blur(10px);
+  color:#e0e0e0;
+}
+
+/* Buttons in dark mode */
+body.dark-mode button,
+body.dark-mode .import-label {
+  background:#6366f1;
+  color:#fff;
+}
+body.dark-mode button:hover,
+body.dark-mode .import-label:hover {
+  background:#4f46e5;
+}
+
+/* === LOCAL FOLDER LINKS MANAGER STYLES === */
+  .local-folders {
+    margin-top: 20px;
+    background: rgba(255,255,255,0.3);
+    backdrop-filter: blur(10px);
+    padding: 15px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  }
+  .local-folders h3 {
+    margin-top: 0;
+    text-align: center;
+  }
+  .local-folder-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .local-folder-form input {
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-family: inherit;
+  }
+  .local-folder-form button {
+    padding: 8px;
+    border: none;
+    background: #4f46e5;
+    color: #fff;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s ease;
+  }
+  .local-folder-form button:hover {
+    background: #4338ca;
+  }
+  .local-folder-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .local-folder-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,0.2);
+    padding: 8px;
+    border-radius: 8px;
+  }
+  .local-folder-item a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    flex: 1;
+  }
+  .local-folder-item a:hover {
+    text-decoration: underline;
+  }
+  .remove-folder {
+    background: #dc2626;
+    color: #fff;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-left: 10px;
+    transition: background 0.3s ease;
+  }
+  .remove-folder:hover {
+    background: #b91c1c;
+  }
+</style>
+</head>
+<body>
+  <!-- 🔹 Dark / Light Mode Toggle -->
+<div class="theme-toggle">
+  <button id="themeBtn">🌙 Dark Mode</button>
+</div>
+
+<div class="container">
+  <!-- LEFT GALLERY -->
+  <div class="gallery">
+    <h3>Photo Ops</h3>
+    <div class="thumbs" id="thumbs"></div>
+    <div class="upload-box">
+      <label for="fileUpload" class="upload-label">Upload Image</label>
+      <input type="file" id="fileUpload" accept="image/*" multiple>
+    </div>
+    <div class="clear-box">
+      <button class="clear-btn" id="clearGallery">Clear </button>
+    </div>
+
+
+
+<!-- === LOCAL FOLDER LINKS MANAGER (below Quick Links Manager) === -->
+<div class="local-folders">
+  <h3>Local Folder Links</h3>
+  <div class="local-folder-form">
+    <input type="text" id="folderName" placeholder="Folder Name (label)">
+    <input type="text" id="folderPath" placeholder="Folder Path (file:/// or \\\\server\\share)">
+    <button id="addFolderBtn">Add Folder</button>
+  </div>
+  <div class="local-folder-list" id="localFolderList"></div>
+</div>
+
+<!-- 🔹 Asset Tracker / Inventory Panel UNDER Quick Links Manager -->
+<div class="asset-tracker">
+  <h3>Equipment Tracker</h3>
+  <div class="asset-form">
+    <input type="text" id="assetName" placeholder="Equipment Name">
+    
+    <input type="text" id="assetLocation" placeholder="Location">
+    <select id="assetStatus">
+      <option value="Active">Active</option>
+      <option value="In Repair">In Repair</option>
+      <option value="Retired">Retired</option>
+    </select>
+    <button id="addAssetBtn">Add Asset</button>
+  </div>
+  <div class="asset-list" id="assetList"></div>
+</div>
+  </div>
+
+  <!-- CENTER COLUMN (Linktree + To-Do) -->
+<div class="center-column">
+  <div class="linktree">
+    <div class="link-col">
+      <a href="#" class="link-btn">IT PORTAL</a>
+      <a href="#" class="link-btn">PRICE CHECKER ONPREM</a>
+      <a href="#" class="link-btn">SAP AWS</a>
+      <a href="#" class="link-btn">SAP AWS</a>
+      <a href="#" class="link-btn">SAP AWS</a>
+      <a href="#" class="link-btn">SAP AWS</a>
+    </div>
+    <div class="link-col">
+      <a href="#" class="link-btn">IT SCHEDULE</a>
+      <a href="#" class="link-btn">ONLINE SIGNAGE AWS</a>
+      <a href="#" class="link-btn">PICKLIST</a>
+      <a href="#" class="link-btn">SAP AWS</a>
+      <a href="#" class="link-btn">SAP AWS</a>
+      <a href="#" class="link-btn">SAP AWS</a>
+    </div>
+    <div class="link-col">
+      <a href="#" class="link-btn">PRICE CHECKER AWS</a>
+      <a href="#" class="link-btn">BUYING PROMO CHECKER</a>
+      <a href="#" class="link-btn">ADRENALIN</a>
+      <a href="#" class="link-btn">SAP AWS</a>
+      <a href="#" class="link-btn">SAP AWS</a>
+      <a href="#" class="link-btn">SAP AWS</a>
+    </div>
+  </div>
+
+  <!-- 🔹 To-Do Checklist BELOW Linktree -->
+  <div class="todo-list">
+    <h3>To-Do</h3>
+    <div class="todo-form">
+      <input type="text" id="todoInput" placeholder="Enter a new task">
+      <button id="addTodo">Add</button>
+    </div>
+    <ul id="todoItems"></ul>
+  </div>
+
+  <!-- 🔹 Quick Remote Tools Panel UNDER To-Do -->
+<div class="remote-tools">
+  <h3>Quick Remote Tools</h3>
+  <div class="remote-tools-form">
+    <input type="text" id="remoteName" placeholder="Name (e.g. Server01 RDP)">
+    <input type="text" id="remoteURL" placeholder="RDP/SSH/URL (rdp://...)">
+    <button id="addRemoteBtn">Add Tool</button>
+  </div>
+  <div class="remote-tools-list" id="remoteToolsList"></div>
+</div>
+
+
+
+</div>
+
+  
+
+
+  <!-- RIGHT SECTION -->
+  <div class="right-section">
+    <!-- Calendar -->
+    <div class="calendar">
+      <h3 id="monthAndYear"></h3>
+      <div class="calendar-header">
+        <button id="prevMonth">&lt;</button>
+        <button id="nextMonth">&gt;</button>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr>
+        </thead>
+        <tbody id="calendarBody"></tbody>
+      </table>
+    </div>
+    <!-- Notes Modal -->
+    <div class="notes-modal" id="notesModal">
+      <div class="notes-modal-content">
+        <h3 id="modalDate"></h3>
+        <textarea id="noteText" placeholder="Write your note here..."></textarea>
+        <div class="notes-modal-buttons">
+          <button id="saveNote">Save</button>
+          <button id="cancelNote">Cancel</button>
+        </div>
+      </div>
+    </div>
+    <!-- Notes Area -->
+
+
+    <!-- 🔹 Credentials Safe Panel -->
+<div class="credentials-panel">
+  <h3>User Credentials</h3>
+  <form id="credForm">
+    <input type="text" id="credName" placeholder="Email" required>
+    <input type="text" id="credUser" placeholder="Full Name" required>
+    <input type="password" id="credPass" placeholder="Password" required>
+    <input type="text" id="credNotes" placeholder="Notes (optional)">
+    <button type="submit">Add Credential</button>
+  </form>
+  <div id="credList"></div>
+</div>
+
+
+    <!-- Ticket Log -->
+    <div class="ticket-log">
+      <h3>Ticket Log</h3>
+      <div class="ticket-form">
+        <input type="text" id="ticketTitle" placeholder="Ticket Title">
+        <input type="text" id="ticketDesc" placeholder="Description">
+        <button id="addTicket">Add</button>
+      </div>
+      <table class="ticket-table" id="ticketTable">
+        <thead><tr><th>Title</th><th>Description</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- IMAGE MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <button class="close-btn" id="closeBtn">&times;</button>
+    <img src="" alt="Preview" id="modalImg">
+  </div>
+</div>
+
+<script>
+/* === GALLERY JS === */
+const thumbsContainer=document.getElementById('thumbs');
+const fileUpload=document.getElementById('fileUpload');
+const modal=document.getElementById('modal');
+const modalImg=document.getElementById('modalImg');
+const closeBtn=document.getElementById('closeBtn');
+const clearGalleryBtn=document.getElementById('clearGallery');
+closeBtn.addEventListener('click',()=>modal.style.display='none');
+modal.addEventListener('click',e=>{if(e.target===modal)modal.style.display='none';});
+document.addEventListener('DOMContentLoaded',()=>{
+  JSON.parse(localStorage.getItem('galleryImages')||'[]').forEach(src=>addImageThumbnail(src));
+});
+fileUpload.addEventListener('change',event=>{
+  for(let file of event.target.files){
+    if(file.type.startsWith('image/')){
+      const reader=new FileReader();
+      reader.onload=e=>{
+        const imgSrc=e.target.result;
+        addImageThumbnail(imgSrc);
+        let saved=JSON.parse(localStorage.getItem('galleryImages')||'[]');saved.push(imgSrc);
+        localStorage.setItem('galleryImages',JSON.stringify(saved));
+      };
+      reader.readAsDataURL(file);
+    }
+  }
+  fileUpload.value='';
+});
+function addImageThumbnail(src){
+  const img=document.createElement('img');
+  img.src=src;
+  img.alt='Uploaded image';
+  img.addEventListener('click',()=>{modal.style.display='flex';modalImg.src=img.src;});
+  thumbsContainer.appendChild(img);
+}
+clearGalleryBtn.addEventListener('click',()=>{localStorage.removeItem('galleryImages');thumbsContainer.innerHTML='';});
+</script>
+
+<script>
+/* === CUSTOM CALENDAR JS === */
+const monthAndYear=document.getElementById("monthAndYear");
+const calendarBody=document.getElementById("calendarBody");
+const prevMonthBtn=document.getElementById("prevMonth");
+const nextMonthBtn=document.getElementById("nextMonth");
+const notesModal=document.getElementById("notesModal");
+const modalDate=document.getElementById("modalDate");
+const noteText=document.getElementById("noteText");
+const saveNoteBtn=document.getElementById("saveNote");
+const cancelNoteBtn=document.getElementById("cancelNote");
+let today=new Date();
+let currentMonth=today.getMonth();
+let currentYear=today.getFullYear();
+let selectedDate=null;
+function renderCalendar(month,year){
+  calendarBody.innerHTML="";
+  const firstDay=(new Date(year,month)).getDay();
+  const daysInMonth=32-new Date(year,month,32).getDate();
+  const monthNames=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  monthAndYear.textContent=`${monthNames[month]} ${year}`;
+  let date=1;
+  for(let i=0;i<6;i++){
+    let row=document.createElement("tr");
+    for(let j=0;j<7;j++){
+      let cell=document.createElement("td");
+      if(i===0 && j<firstDay){cell.textContent="";}
+      else if(date>daysInMonth){cell.textContent="";}
+      else{
+        const cellDate=date;
+        cell.textContent=cellDate;
+        if(cellDate===today.getDate()&&year===today.getFullYear()&&month===today.getMonth()){
+          cell.classList.add("today");
+        }
+        let noteKey=`note_${year}_${month}_${cellDate}`;
+        let savedNote=localStorage.getItem(noteKey);
+        if(savedNote){cell.setAttribute("data-note",savedNote);cell.classList.add("has-note");}
+        else{cell.removeAttribute("data-note");cell.classList.remove("has-note");}
+        cell.addEventListener("click",()=>{
+          const freshNote=localStorage.getItem(noteKey);
+          selectedDate={year,month,date:cellDate};
+          modalDate.textContent=`${monthNames[month]} ${cellDate}, ${year}`;
+          noteText.value=freshNote||"";
+          notesModal.style.display="flex";
+        });
+        date++;
+      }
+      row.appendChild(cell);
+    }
+    calendarBody.appendChild(row);
+  }
+}
+prevMonthBtn.addEventListener("click",()=>{
+  currentMonth=currentMonth===0?11:currentMonth-1;
+  currentYear=currentMonth===11?currentYear-1:currentYear;
+  renderCalendar(currentMonth,currentYear);
+});
+nextMonthBtn.addEventListener("click",()=>{
+  currentMonth=currentMonth===11?0:currentMonth+1;
+  currentYear=currentMonth===0?currentYear+1:currentYear;
+  renderCalendar(currentMonth,currentYear);
+});
+cancelNoteBtn.addEventListener("click",()=>notesModal.style.display="none");
+saveNoteBtn.addEventListener("click",()=>{
+  if(selectedDate){
+    const key=`note_${selectedDate.year}_${selectedDate.month}_${selectedDate.date}`;
+    const text=noteText.value.trim();
+    if(text){localStorage.setItem(key,text);}else{localStorage.removeItem(key);}
+    notesModal.style.display="none";
+    renderCalendar(currentMonth,currentYear);
+  }
+});
+document.addEventListener("DOMContentLoaded",()=>renderCalendar(currentMonth,currentYear));
+</script>
+
+<script>
+/* === TICKET LOG === */
+const ticketTitle=document.getElementById('ticketTitle');
+const ticketDesc=document.getElementById('ticketDesc');
+const addTicket=document.getElementById('addTicket');
+const ticketTable=document.querySelector('#ticketTable tbody');
+document.addEventListener('DOMContentLoaded',loadTickets);
+addTicket.addEventListener('click',()=>{
+  if(ticketTitle.value.trim()&&ticketDesc.value.trim()){
+    let tickets=JSON.parse(localStorage.getItem('tickets')||'[]');
+    tickets.push({title:ticketTitle.value,desc:ticketDesc.value});
+    localStorage.setItem('tickets',JSON.stringify(tickets));
+    ticketTitle.value='';ticketDesc.value='';
+    loadTickets();
+  }
+});
+function loadTickets(){
+  ticketTable.innerHTML='';
+  let tickets=JSON.parse(localStorage.getItem('tickets')||'[]');
+  tickets.forEach(t=>{
+    let row=document.createElement('tr');
+    row.innerHTML=`<td>${t.title}</td><td>${t.desc}</td>`;
+    ticketTable.appendChild(row);
+  });
+}
+</script>
+
+<script>
+/* === ASSET LIST JS === */
+const assetName=document.getElementById('assetName');
+const assetCategory=document.getElementById('assetCategory');
+const assetTag=document.getElementById('assetTag');
+const addAsset=document.getElementById('addAsset');
+const assetTableBody=document.getElementById('assetTableBody');
+
+document.addEventListener('DOMContentLoaded',loadAssets);
+
+addAsset.addEventListener('click',()=>{
+  if(assetName.value.trim()&&assetCategory.value.trim()){
+    let assets=JSON.parse(localStorage.getItem('assets')||'[]');
+    assets.push({name:assetName.value,category:assetCategory.value,tag:assetTag.value});
+    localStorage.setItem('assets',JSON.stringify(assets));
+    assetName.value='';assetCategory.value='';assetTag.value='';
+    loadAssets();
+  }
+});
+
+function loadAssets(){
+  assetTableBody.innerHTML='';
+  let assets=JSON.parse(localStorage.getItem('assets')||'[]');
+  assets.forEach((a,index)=>{
+    let row=document.createElement('tr');
+    row.innerHTML=`<td>${a.name}</td><td>${a.category}</td><td>${a.tag||''}</td>
+      <td><button onclick="deleteAsset(${index})">Delete</button></td>`;
+    assetTableBody.appendChild(row);
+  });
+}
+
+function deleteAsset(index){
+  let assets=JSON.parse(localStorage.getItem('assets')||'[]');
+  assets.splice(index,1);
+  localStorage.setItem('assets',JSON.stringify(assets));
+  loadAssets();
+}
+</script>
+
+<script>
+/* === TO-DO / CHECKLIST JS === */
+const todoInput=document.getElementById('todoInput');
+const addTodo=document.getElementById('addTodo');
+const todoItems=document.getElementById('todoItems');
+
+document.addEventListener('DOMContentLoaded',loadTodos);
+
+addTodo.addEventListener('click',()=>{
+  const text=todoInput.value.trim();
+  if(text){
+    let todos=JSON.parse(localStorage.getItem('todos')||'[]');
+    todos.push({text,completed:false});
+    localStorage.setItem('todos',JSON.stringify(todos));
+    todoInput.value='';
+    loadTodos();
+  }
+});
+
+function loadTodos(){
+  todoItems.innerHTML='';
+  let todos=JSON.parse(localStorage.getItem('todos')||'[]');
+  todos.forEach((t,index)=>{
+    const li=document.createElement('li');
+    li.className=t.completed?'completed':'';
+    const left=document.createElement('div');
+    left.style.display='flex';
+    left.style.alignItems='center';
+    const checkbox=document.createElement('input');
+    checkbox.type='checkbox';
+    checkbox.checked=t.completed;
+    checkbox.addEventListener('change',()=>{
+      todos[index].completed=checkbox.checked;
+      localStorage.setItem('todos',JSON.stringify(todos));
+      loadTodos();
+    });
+    const span=document.createElement('span');
+    span.textContent=t.text;
+    span.style.marginLeft='8px';
+    left.appendChild(checkbox);
+    left.appendChild(span);
+
+    const delBtn=document.createElement('button');
+    delBtn.textContent='Delete';
+    delBtn.addEventListener('click',()=>{
+      todos.splice(index,1);
+      localStorage.setItem('todos',JSON.stringify(todos));
+      loadTodos();
+    });
+
+    li.appendChild(left);
+    li.appendChild(delBtn);
+    todoItems.appendChild(li);
+  });
+}
+</script>
+
+<script>
+/* === QUICK LINKS MANAGER JS === */
+const qlName=document.getElementById('qlName');
+const qlURL=document.getElementById('qlURL');
+const addQL=document.getElementById('addQL');
+const qlList=document.getElementById('qlList');
+
+document.addEventListener('DOMContentLoaded',loadQuickLinks);
+
+addQL.addEventListener('click',()=>{
+  const name=qlName.value.trim();
+  const url=qlURL.value.trim();
+  if(name && url){
+    let ql=JSON.parse(localStorage.getItem('quickLinks')||'[]');
+    ql.push({name,url});
+    localStorage.setItem('quickLinks',JSON.stringify(ql));
+    qlName.value=''; qlURL.value='';
+    loadQuickLinks();
+  }
+});
+
+function loadQuickLinks(){
+  qlList.innerHTML='';
+  let ql=JSON.parse(localStorage.getItem('quickLinks')||'[]');
+  ql.forEach((item,index)=>{
+    const li=document.createElement('li');
+    const link=document.createElement('a');
+    link.href=item.url;
+    link.target='_blank';
+    link.textContent=item.name;
+    const btns=document.createElement('div');
+    btns.className='ql-buttons';
+    const delBtn=document.createElement('button');
+    delBtn.textContent='Delete';
+    delBtn.addEventListener('click',()=>{
+      ql.splice(index,1);
+      localStorage.setItem('quickLinks',JSON.stringify(ql));
+      loadQuickLinks();
+    });
+    btns.appendChild(delBtn);
+    li.appendChild(link);
+    li.appendChild(btns);
+    qlList.appendChild(li);
+  });
+}
+</script>
+
+<script>
+/* === SYSTEM HEALTH / STATUS TOGGLES JS === */
+document.addEventListener('DOMContentLoaded',()=>{
+  const toggles=document.querySelectorAll('.status-toggle');
+  let statusData=JSON.parse(localStorage.getItem('systemHealth')||'{}');
+
+  // initialize toggle states
+  toggles.forEach(toggle=>{
+    const system=toggle.dataset.system;
+    if(statusData[system]){
+      toggle.checked=true;
+      toggle.closest('.status-item').classList.add('active');
+    }
+    toggle.addEventListener('change',()=>{
+      statusData[system]=toggle.checked;
+      localStorage.setItem('systemHealth',JSON.stringify(statusData));
+      if(toggle.checked){
+        toggle.closest('.status-item').classList.add('active');
+      } else {
+        toggle.closest('.status-item').classList.remove('active');
+      }
+    });
+  });
+});
+</script>
+
+<script>
+/* === QUICK REMOTE TOOLS PANEL JS === */
+document.addEventListener('DOMContentLoaded',()=>{
+  const remoteName=document.getElementById('remoteName');
+  const remoteURL=document.getElementById('remoteURL');
+  const addRemoteBtn=document.getElementById('addRemoteBtn');
+  const remoteToolsList=document.getElementById('remoteToolsList');
+
+  // Load saved tools
+  let remoteTools=JSON.parse(localStorage.getItem('remoteTools')||'[]');
+  renderRemoteTools();
+
+  addRemoteBtn.addEventListener('click',()=>{
+    const name=remoteName.value.trim();
+    const url=remoteURL.value.trim();
+    if(!name||!url) return;
+    remoteTools.push({name,url});
+    localStorage.setItem('remoteTools',JSON.stringify(remoteTools));
+    remoteName.value='';
+    remoteURL.value='';
+    renderRemoteTools();
+  });
+
+  function renderRemoteTools(){
+    remoteToolsList.innerHTML='';
+    remoteTools.forEach((tool,index)=>{
+      const div=document.createElement('div');
+      div.className='remote-item';
+      div.innerHTML=`
+        <span>${tool.name}</span>
+        <a href="${tool.url}" target="_blank">Open</a>
+        <button class="delete">Delete</button>
+      `;
+      div.querySelector('.delete').addEventListener('click',()=>{
+        remoteTools.splice(index,1);
+        localStorage.setItem('remoteTools',JSON.stringify(remoteTools));
+        renderRemoteTools();
+      });
+      remoteToolsList.appendChild(div);
+    });
+  }
+});
+</script>
+
+<script>
+/* === ASSET TRACKER PANEL JS === */
+document.addEventListener('DOMContentLoaded',()=>{
+  const assetName=document.getElementById('assetName');
+  const assetLocation=document.getElementById('assetLocation');
+  const assetStatus=document.getElementById('assetStatus');
+  const addAssetBtn=document.getElementById('addAssetBtn');
+  const assetList=document.getElementById('assetList');
+
+  let assets=JSON.parse(localStorage.getItem('assets')||'[]');
+  renderAssets();
+
+  addAssetBtn.addEventListener('click',()=>{
+    const name=assetName.value.trim();
+    const location=assetLocation.value.trim();
+    const status=assetStatus.value;
+    if(!name||!location) return;
+    assets.push({name,location,status});
+    localStorage.setItem('assets',JSON.stringify(assets));
+    assetName.value='';
+    assetLocation.value='';
+    assetStatus.value='Active';
+    renderAssets();
+  });
+
+  function renderAssets(){
+    assetList.innerHTML='';
+    assets.forEach((asset,index)=>{
+      const div=document.createElement('div');
+      div.className='asset-item';
+      div.innerHTML=`
+        <span>${asset.name}</span>
+        <span>${asset.location}</span>
+        <span>${asset.status}</span>
+        <button class="delete">Delete</button>
+      `;
+      div.querySelector('.delete').addEventListener('click',()=>{
+        assets.splice(index,1);
+        localStorage.setItem('assets',JSON.stringify(assets));
+        renderAssets();
+      });
+      assetList.appendChild(div);
+    });
+  }
+});
+</script>
+
+<script>
+/* === EXPORT / IMPORT / BACKUP JS === */
+document.addEventListener('DOMContentLoaded',()=>{
+  const exportBtn=document.getElementById('exportData');
+  const importInput=document.getElementById('importFile');
+
+  exportBtn.addEventListener('click',()=>{
+    // Collect all localStorage keys we’re using
+    const keys=[
+      'galleryImages',
+      'quickLinks',
+      'assets',
+      'todos',
+      'systemHealth',
+      'remoteTools',
+      'tickets'
+    ];
+    // Also notes for calendar
+    const allKeys=Object.keys(localStorage).filter(k=>k.startsWith('note_'));
+    keys.push(...allKeys);
+
+    let data={};
+    keys.forEach(k=>{
+      try{
+        data[k]=JSON.parse(localStorage.getItem(k));
+      }catch(e){
+        data[k]=localStorage.getItem(k);
+      }
+    });
+
+    const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;
+    a.download='dashboard-backup.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+
+  importInput.addEventListener('change',()=>{
+    const file=importInput.files[0];
+    if(!file)return;
+    const reader=new FileReader();
+    reader.onload=e=>{
+      try{
+        const data=JSON.parse(e.target.result);
+        Object.keys(data).forEach(k=>{
+          localStorage.setItem(k,JSON.stringify(data[k]));
+        });
+        alert('Data imported successfully! Refreshing...');
+        location.reload();
+      }catch(err){
+        alert('Invalid JSON file.');
+      }
+    };
+    reader.readAsText(file);
+    importInput.value='';
+  });
+});
+</script>
+
+<script>
+/* === CREDENTIALS SAFE === */
+document.addEventListener('DOMContentLoaded',()=>{
+  const credForm=document.getElementById('credForm');
+  const credList=document.getElementById('credList');
+  let credentials=JSON.parse(localStorage.getItem('credentialsSafe'))||[];
+
+  function saveCreds(){
+    localStorage.setItem('credentialsSafe',JSON.stringify(credentials));
+  }
+
+  function renderCreds(){
+    credList.innerHTML='';
+    credentials.forEach((c,i)=>{
+      const div=document.createElement('div');
+      div.className='cred-item';
+      div.innerHTML=`
+        <div class="cred-details">
+          <strong>${c.name}</strong><br>
+          User: ${c.user}<br>
+          Pass: <span class="masked">••••••</span><br>
+          <small>${c.notes||''}</small>
+        </div>
+        <div class="cred-actions">
+          <button data-show="${i}">Show</button>
+          <button data-copy="${i}">Copy</button>
+          <button data-del="${i}">Delete</button>
+        </div>`;
+      credList.appendChild(div);
+    });
+  }
+
+  credList.addEventListener('click',e=>{
+    if(e.target.dataset.show!==undefined){
+      const i=e.target.dataset.show;
+      const pass=credentials[i].pass;
+      const masked=e.target.closest('.cred-item').querySelector('.masked');
+      if(masked.textContent==='••••••'){
+        masked.textContent=pass;
+        e.target.textContent='Hide';
+      }else{
+        masked.textContent='••••••';
+        e.target.textContent='Show';
+      }
+    }
+    if(e.target.dataset.copy!==undefined){
+      const i=e.target.dataset.copy;
+      navigator.clipboard.writeText(credentials[i].pass);
+      alert('Password copied to clipboard.');
+    }
+    if(e.target.dataset.del!==undefined){
+      const i=e.target.dataset.del;
+      if(confirm('Delete this credential?')){
+        credentials.splice(i,1);
+        saveCreds();
+        renderCreds();
+      }
+    }
+  });
+
+  credForm.addEventListener('submit',e=>{
+    e.preventDefault();
+    const name=document.getElementById('credName').value.trim();
+    const user=document.getElementById('credUser').value.trim();
+    const pass=document.getElementById('credPass').value.trim();
+    const notes=document.getElementById('credNotes').value.trim();
+    credentials.push({name,user,pass,notes});
+    saveCreds();
+    credForm.reset();
+    renderCreds();
+  });
+
+  renderCreds();
+});
+</script>
+
+<script>
+/* === DARK / LIGHT MODE TOGGLE === */
+document.addEventListener('DOMContentLoaded',()=>{
+  const themeBtn=document.getElementById('themeBtn');
+
+  // Load saved preference
+  let theme=localStorage.getItem('theme')||'light';
+  if(theme==='dark'){
+    document.body.classList.add('dark-mode');
+    themeBtn.textContent='☀️ Light Mode';
+  }
+
+  themeBtn.addEventListener('click',()=>{
+    document.body.classList.toggle('dark-mode');
+    const isDark=document.body.classList.contains('dark-mode');
+    localStorage.setItem('theme',isDark?'dark':'light');
+    themeBtn.textContent=isDark?'☀️ Light Mode':'🌙 Dark Mode';
+  });
+});
+</script>
+
+<script>
+  // === LOCAL FOLDER LINKS MANAGER JS ===
+  const folderNameInput = document.getElementById('folderName');
+  const folderPathInput = document.getElementById('folderPath');
+  const addFolderBtn = document.getElementById('addFolderBtn');
+  const localFolderList = document.getElementById('localFolderList');
+
+  // Load saved folders on page load
+  document.addEventListener('DOMContentLoaded', () => {
+    const savedFolders = JSON.parse(localStorage.getItem('localFolders') || '[]');
+    savedFolders.forEach(folder => addFolderItem(folder.name, folder.path));
+  });
+
+  // Add new folder
+  addFolderBtn.addEventListener('click', () => {
+    const name = folderNameInput.value.trim();
+    const path = folderPathInput.value.trim();
+    if (!name || !path) {
+      alert('Please enter both a folder name and a path.');
+      return;
+    }
+    addFolderItem(name, path);
+    saveFolder(name, path);
+    folderNameInput.value = '';
+    folderPathInput.value = '';
+  });
+
+  // Save to localStorage
+  function saveFolder(name, path) {
+    const folders = JSON.parse(localStorage.getItem('localFolders') || '[]');
+    folders.push({name, path});
+    localStorage.setItem('localFolders', JSON.stringify(folders));
+  }
+
+  // Add folder item to the UI
+  function addFolderItem(name, path) {
+    const div = document.createElement('div');
+    div.className = 'local-folder-item';
+    div.innerHTML = `
+      <a href="${path}" target="_blank">${name}</a>
+      <button class="remove-folder">Remove</button>
+    `;
+    // Remove button logic
+    div.querySelector('.remove-folder').addEventListener('click', () => {
+      div.remove();
+      removeFolder(name, path);
+    });
+    localFolderList.appendChild(div);
+  }
+
+  // Remove from localStorage
+  function removeFolder(name, path) {
+    let folders = JSON.parse(localStorage.getItem('localFolders') || '[]');
+    folders = folders.filter(f => !(f.name === name && f.path === path));
+    localStorage.setItem('localFolders', JSON.stringify(folders));
+  }
+</script>
+</body>
+</html>
